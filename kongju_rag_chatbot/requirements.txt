@@ -1,0 +1,10 @@
+crawl4ai
+playwright
+llama-parse
+python-dotenv
+langchain-text-splitters
+sentence-transformers
+faiss-cpu
+numpy
+streamlit
+requests
