@@ -3154,3 +3154,275 @@ START 2026-11-24T21:27:26.764+09:00 <module> (D:\산학과제\kongju_rag_chatbot
 START 2026-11-24T21:27:26.822+09:00 is_greeting (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:155)
 END   2026-11-24T21:27:26.825+09:00 is_greeting (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:155) duration=0.002674s
 END   2026-11-24T21:27:26.834+09:00 <module> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:1) duration=0.068946s
+
+=== PROFILER START 2026-11-27T14:38:14+09:00 ===
+START 2026-11-27T14:38:19.820+09:00 <module> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:1)
+
+=== PROFILER START 2026-11-27T14:38:19+09:00 ===
+START 2026-11-27T14:38:19.868+09:00 is_greeting (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:155)
+END   2026-11-27T14:38:19.870+09:00 is_greeting (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:155) duration=0.002251s
+END   2026-11-27T14:38:19.881+09:00 <module> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:1) duration=0.060805s
+START 2026-11-27T14:38:33.155+09:00 <module> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:1)
+
+=== PROFILER START 2026-11-27T14:38:33+09:00 ===
+START 2026-11-27T14:38:33.247+09:00 is_greeting (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:155)
+END   2026-11-27T14:38:33.249+09:00 is_greeting (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:155) duration=0.001095s
+START 2026-11-27T14:38:33.253+09:00 load_retriever (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:56)
+START 2026-11-27T14:38:33.256+09:00 __init__ (D:\산학과제\kongju_rag_chatbot\rag_core.py:15)
+END   2026-11-27T14:39:45.621+09:00 __init__ (D:\산학과제\kongju_rag_chatbot\rag_core.py:15) duration=72.364922s
+END   2026-11-27T14:39:45.622+09:00 load_retriever (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:56) duration=72.367754s
+START 2026-11-27T14:39:45.632+09:00 make_search_query (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:165)
+START 2026-11-27T14:39:45.634+09:00 <genexpr> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:176)
+END   2026-11-27T14:39:45.635+09:00 <genexpr> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:176) duration=0.001076s
+START 2026-11-27T14:39:45.637+09:00 <genexpr> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:176)
+END   2026-11-27T14:39:45.638+09:00 <genexpr> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:176) duration=0.001402s
+START 2026-11-27T14:39:45.639+09:00 <genexpr> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:176)
+END   2026-11-27T14:39:45.640+09:00 <genexpr> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:176) duration=0.001032s
+START 2026-11-27T14:39:45.641+09:00 <genexpr> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:176)
+END   2026-11-27T14:39:45.642+09:00 <genexpr> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:176) duration=0.000874s
+END   2026-11-27T14:39:45.643+09:00 make_search_query (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:165) duration=0.010694s
+START 2026-11-27T14:39:45.644+09:00 search (D:\산학과제\kongju_rag_chatbot\rag_core.py:52)
+END   2026-11-27T14:39:45.944+09:00 search (D:\산학과제\kongju_rag_chatbot\rag_core.py:52) duration=0.300285s
+START 2026-11-27T14:39:45.944+09:00 diversify_results (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:181)
+END   2026-11-27T14:39:45.945+09:00 diversify_results (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:181) duration=0.000789s
+START 2026-11-27T14:39:45.948+09:00 numbered_context (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:201)
+END   2026-11-27T14:39:45.949+09:00 numbered_context (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:201) duration=0.001180s
+START 2026-11-27T14:39:45.951+09:00 make_messages (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:122)
+END   2026-11-27T14:39:45.951+09:00 make_messages (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:122) duration=0.001153s
+START 2026-11-27T14:39:45.960+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:03.037+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=17.077240s
+START 2026-11-27T14:40:03.045+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:03.092+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.047410s
+START 2026-11-27T14:40:03.097+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:03.150+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.052435s
+START 2026-11-27T14:40:03.157+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:03.206+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.047997s
+START 2026-11-27T14:40:03.211+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:03.262+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.050504s
+START 2026-11-27T14:40:03.270+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:03.317+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.046718s
+START 2026-11-27T14:40:03.325+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:03.372+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.046625s
+START 2026-11-27T14:40:03.378+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:03.422+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.043800s
+START 2026-11-27T14:40:03.425+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:03.472+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.045669s
+START 2026-11-27T14:40:03.477+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:03.524+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.047049s
+START 2026-11-27T14:40:03.529+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:03.573+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.043107s
+START 2026-11-27T14:40:03.578+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:03.621+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.042602s
+START 2026-11-27T14:40:03.626+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:03.670+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.043631s
+START 2026-11-27T14:40:03.676+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:03.719+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.043361s
+START 2026-11-27T14:40:03.723+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:03.767+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.043350s
+START 2026-11-27T14:40:03.771+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:03.814+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.042954s
+START 2026-11-27T14:40:03.820+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:03.865+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.043759s
+START 2026-11-27T14:40:03.870+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:03.912+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041815s
+START 2026-11-27T14:40:03.918+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:03.960+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041914s
+START 2026-11-27T14:40:03.964+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:04.005+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.040343s
+START 2026-11-27T14:40:04.008+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:04.051+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041795s
+START 2026-11-27T14:40:04.056+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:04.096+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.039471s
+START 2026-11-27T14:40:04.101+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:04.194+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.092171s
+START 2026-11-27T14:40:04.198+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:04.238+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.039913s
+START 2026-11-27T14:40:04.242+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:04.284+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041495s
+START 2026-11-27T14:40:04.288+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:04.330+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041754s
+START 2026-11-27T14:40:04.335+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:04.376+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.040291s
+START 2026-11-27T14:40:04.381+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:04.466+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.085024s
+START 2026-11-27T14:40:04.470+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:04.512+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041031s
+START 2026-11-27T14:40:04.518+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:04.559+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.040880s
+START 2026-11-27T14:40:04.563+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:04.603+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.039909s
+START 2026-11-27T14:40:04.608+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:04.650+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041874s
+START 2026-11-27T14:40:04.655+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:04.697+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041617s
+START 2026-11-27T14:40:04.701+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:04.744+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.042699s
+START 2026-11-27T14:40:04.748+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:04.829+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.080258s
+START 2026-11-27T14:40:04.834+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:04.875+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.040424s
+START 2026-11-27T14:40:04.880+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:04.920+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.039690s
+START 2026-11-27T14:40:04.926+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:04.966+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.040015s
+START 2026-11-27T14:40:04.972+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:05.012+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.039976s
+START 2026-11-27T14:40:05.017+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:05.057+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.039202s
+START 2026-11-27T14:40:05.061+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:05.102+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.040474s
+START 2026-11-27T14:40:05.108+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:05.149+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041076s
+START 2026-11-27T14:40:05.155+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:05.200+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.045198s
+START 2026-11-27T14:40:05.205+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:05.246+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041043s
+START 2026-11-27T14:40:05.252+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:05.297+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.044736s
+START 2026-11-27T14:40:05.302+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:05.343+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.040734s
+START 2026-11-27T14:40:05.348+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:05.388+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.039268s
+START 2026-11-27T14:40:05.393+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:05.434+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041037s
+START 2026-11-27T14:40:05.438+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:05.479+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041681s
+START 2026-11-27T14:40:05.485+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:05.526+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.040470s
+START 2026-11-27T14:40:05.532+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:05.572+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.040436s
+START 2026-11-27T14:40:05.577+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:05.618+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041344s
+START 2026-11-27T14:40:05.623+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:05.666+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.042749s
+START 2026-11-27T14:40:05.673+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:05.716+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.043421s
+START 2026-11-27T14:40:05.722+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:05.765+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.042710s
+START 2026-11-27T14:40:05.771+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:05.815+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.044024s
+START 2026-11-27T14:40:05.820+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:05.864+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.043165s
+START 2026-11-27T14:40:05.870+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:05.912+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041979s
+START 2026-11-27T14:40:05.918+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:05.960+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041794s
+START 2026-11-27T14:40:05.965+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:06.008+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041639s
+START 2026-11-27T14:40:06.014+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:06.055+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041152s
+START 2026-11-27T14:40:06.061+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:06.118+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.057672s
+START 2026-11-27T14:40:06.125+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:06.175+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.049499s
+START 2026-11-27T14:40:06.182+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:06.236+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.052563s
+START 2026-11-27T14:40:06.241+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:06.336+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.094889s
+START 2026-11-27T14:40:06.341+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:06.387+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.045113s
+START 2026-11-27T14:40:06.392+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:06.437+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.044596s
+START 2026-11-27T14:40:06.443+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:06.484+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041775s
+START 2026-11-27T14:40:06.490+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:06.534+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.042953s
+START 2026-11-27T14:40:06.539+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:06.584+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.045580s
+START 2026-11-27T14:40:06.590+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:06.636+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.045583s
+START 2026-11-27T14:40:06.641+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:06.686+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.044968s
+START 2026-11-27T14:40:06.691+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:06.901+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.209832s
+START 2026-11-27T14:40:06.907+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:06.950+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.043413s
+START 2026-11-27T14:40:06.956+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:06.997+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041510s
+START 2026-11-27T14:40:07.004+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:07.046+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.042257s
+START 2026-11-27T14:40:07.052+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:07.094+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.042073s
+START 2026-11-27T14:40:07.100+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:07.143+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041967s
+START 2026-11-27T14:40:07.147+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:07.191+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.043473s
+START 2026-11-27T14:40:07.197+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:07.240+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.042275s
+START 2026-11-27T14:40:07.246+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:07.289+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.042440s
+START 2026-11-27T14:40:07.294+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:07.335+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.039888s
+START 2026-11-27T14:40:07.339+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:07.382+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.042267s
+START 2026-11-27T14:40:07.387+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:07.429+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041119s
+START 2026-11-27T14:40:07.435+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:07.528+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.093096s
+START 2026-11-27T14:40:07.533+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:07.576+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.042276s
+START 2026-11-27T14:40:07.581+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:07.623+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041944s
+START 2026-11-27T14:40:07.628+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:07.672+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.042920s
+START 2026-11-27T14:40:07.678+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:07.719+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041437s
+START 2026-11-27T14:40:07.724+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:07.768+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.043216s
+START 2026-11-27T14:40:07.773+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:07.814+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.040692s
+START 2026-11-27T14:40:07.820+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:07.860+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.039501s
+START 2026-11-27T14:40:07.864+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:07.905+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.040758s
+START 2026-11-27T14:40:07.911+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:07.950+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.039120s
+START 2026-11-27T14:40:07.954+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:07.996+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041704s
+START 2026-11-27T14:40:08.002+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:08.043+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041262s
+START 2026-11-27T14:40:08.048+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:08.089+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041003s
+START 2026-11-27T14:40:08.093+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:08.134+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.040648s
+START 2026-11-27T14:40:08.139+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:08.181+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.042864s
+START 2026-11-27T14:40:08.186+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:08.231+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.043855s
+START 2026-11-27T14:40:08.236+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:08.280+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.044178s
+START 2026-11-27T14:40:08.285+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:08.326+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.040942s
+START 2026-11-27T14:40:08.332+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:08.373+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041595s
+START 2026-11-27T14:40:08.378+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:08.419+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041116s
+START 2026-11-27T14:40:08.422+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:08.464+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041388s
+START 2026-11-27T14:40:08.469+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:08.512+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.042448s
+START 2026-11-27T14:40:08.515+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:08.559+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.042981s
+START 2026-11-27T14:40:08.565+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:08.607+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.040894s
+START 2026-11-27T14:40:08.612+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:08.655+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.042363s
+START 2026-11-27T14:40:08.660+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:08.703+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.042831s
+START 2026-11-27T14:40:08.710+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:08.764+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.053172s
+START 2026-11-27T14:40:08.770+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:08.813+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.042357s
+START 2026-11-27T14:40:08.818+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:08.865+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.047048s
+START 2026-11-27T14:40:08.869+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:08.912+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.041643s
+START 2026-11-27T14:40:08.918+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:08.964+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.047200s
+START 2026-11-27T14:40:08.971+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64)
+END   2026-11-27T14:40:09.031+09:00 ollama_stream (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:64) duration=0.059582s
+START 2026-11-27T14:40:09.038+09:00 <setcomp> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:426)
+END   2026-11-27T14:40:09.039+09:00 <setcomp> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:426) duration=0.001555s
+START 2026-11-27T14:40:09.040+09:00 <listcomp> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:431)
+END   2026-11-27T14:40:09.042+09:00 <listcomp> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:431) duration=0.001246s
+END   2026-11-27T14:40:09.067+09:00 <module> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:1) duration=95.911986s

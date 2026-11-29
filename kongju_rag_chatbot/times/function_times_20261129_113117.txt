@@ -1,0 +1,36 @@
+
+=== PROFILER START 2026-11-29T11:31:17+09:00 ===
+START 2026-11-29T11:31:18.588+09:00 load_retriever (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:56)
+START 2026-11-29T11:31:18.589+09:00 __init__ (D:\산학과제\kongju_rag_chatbot\rag_core.py:17)
+[TIMING] 2026-11-29T11:31:18.592+09:00 모델 설정 읽기: 0.001s
+[TIMING] 2026-11-29T11:31:18.726+09:00 FAISS 인덱스 읽기: 0.133s
+[TIMING] 2026-11-29T11:31:19.944+09:00 메타데이터 읽기: 1.217s
+START 2026-11-29T11:31:20.460+09:00 <module> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:1)
+
+=== PROFILER START 2026-11-29T11:31:20+09:00 ===
+[TIMING] 2026-11-29T11:31:53.125+09:00 PyTorch/Transformers 모듈 가져오기: 33.179s
+[TIMING] 2026-11-29T11:32:00.838+09:00 임베딩 토크나이저 준비: 7.675s
+[TIMING] 2026-11-29T11:32:05.256+09:00 임베딩 모델 준비: 4.415s
+END   2026-11-29T11:32:05.258+09:00 __init__ (D:\산학과제\kongju_rag_chatbot\rag_core.py:17) duration=46.668854s
+END   2026-11-29T11:32:05.260+09:00 load_retriever (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:56) duration=46.671472s
+END   2026-11-29T11:32:05.591+09:00 <module> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:1) duration=45.130706s
+START 2026-11-29T11:32:40.373+09:00 <module> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:1)
+
+=== PROFILER START 2026-11-29T11:32:40+09:00 ===
+START 2026-11-29T11:32:40.411+09:00 is_greeting (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:156)
+END   2026-11-29T11:32:40.420+09:00 is_greeting (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:156) duration=0.003733s
+START 2026-11-29T11:32:40.423+09:00 other_university_names (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:215)
+START 2026-11-29T11:32:40.427+09:00 <listcomp> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:218)
+END   2026-11-29T11:32:40.437+09:00 <listcomp> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:218) duration=0.003846s
+END   2026-11-29T11:32:40.440+09:00 other_university_names (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:215) duration=0.017490s
+END   2026-11-29T11:32:40.447+09:00 <module> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:1) duration=0.071766s
+START 2026-11-29T11:33:41.471+09:00 <module> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:1)
+
+=== PROFILER START 2026-11-29T11:33:41+09:00 ===
+START 2026-11-29T11:33:41.488+09:00 is_greeting (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:156)
+END   2026-11-29T11:33:41.490+09:00 is_greeting (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:156) duration=0.001772s
+START 2026-11-29T11:33:41.493+09:00 other_university_names (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:215)
+START 2026-11-29T11:33:41.496+09:00 <listcomp> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:218)
+END   2026-11-29T11:33:41.499+09:00 <listcomp> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:218) duration=0.003154s
+END   2026-11-29T11:33:41.500+09:00 other_university_names (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:215) duration=0.007370s
+END   2026-11-29T11:33:41.505+09:00 <module> (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:1) duration=0.033464s

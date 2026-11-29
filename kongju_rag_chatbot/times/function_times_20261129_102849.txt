@@ -1,0 +1,12 @@
+
+=== PROFILER START 2026-11-29T10:28:49+09:00 ===
+START 2026-11-29T10:28:52.655+09:00 load_retriever (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:56)
+START 2026-11-29T10:28:52.655+09:00 __init__ (D:\산학과제\kongju_rag_chatbot\rag_core.py:17)
+[TIMING] 2026-11-29T10:28:52.665+09:00 모델 설정 읽기: 0.001s
+[TIMING] 2026-11-29T10:28:53.073+09:00 FAISS 인덱스 읽기: 0.405s
+[TIMING] 2026-11-29T10:28:54.318+09:00 메타데이터 읽기: 1.244s
+[TIMING] 2026-11-29T10:30:14.212+09:00 PyTorch/Transformers 모듈 가져오기: 79.892s
+[TIMING] 2026-11-29T10:30:21.480+09:00 임베딩 토크나이저 준비: 7.266s
+[TIMING] 2026-11-29T10:30:33.986+09:00 임베딩 모델 준비: 12.506s
+END   2026-11-29T10:30:33.996+09:00 __init__ (D:\산학과제\kongju_rag_chatbot\rag_core.py:17) duration=101.339596s
+END   2026-11-29T10:30:33.998+09:00 load_retriever (D:\산학과제\kongju_rag_chatbot\app_with_function_timing.py:56) duration=101.343876s

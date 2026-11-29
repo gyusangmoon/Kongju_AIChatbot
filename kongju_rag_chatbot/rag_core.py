@@ -1,8 +1,10 @@
 import json
+import time
 from pathlib import Path
 
+from times_profiler import log_timing
+
 import faiss
-import numpy as np
 
 
 
@@ -23,6 +25,7 @@ class KongjuRetriever:
 
         config_path = self.index_dir / "config.json"
 
+        stage_started = time.perf_counter()
         if model_name is None and config_path.exists():
             config = json.loads(
                 config_path.read_text(encoding="utf-8")
@@ -31,32 +34,89 @@ class KongjuRetriever:
                 "embedding_model",
                 "intfloat/multilingual-e5-base"
             )
+        log_timing(
+            f"모델 설정 읽기: {time.perf_counter() - stage_started:.3f}s"
+        )
 
         self.model_name = (
             model_name or "intfloat/multilingual-e5-base"
         )
 
+        stage_started = time.perf_counter()
         self.index = faiss.read_index(
             str(self.index_dir / "kongju.index")
         )
+        log_timing(
+            f"FAISS 인덱스 읽기: {time.perf_counter() - stage_started:.3f}s"
+        )
 
+        stage_started = time.perf_counter()
         self.chunks = json.loads(
             (self.index_dir / "metadata.json").read_text(
                 encoding="utf-8"
             )
         )
-        from sentence_transformers import SentenceTransformer
-        
-        self.model = SentenceTransformer(self.model_name)
+        log_timing(
+            f"메타데이터 읽기: {time.perf_counter() - stage_started:.3f}s"
+        )
+
+        stage_started = time.perf_counter()
+        import torch
+        import torch.nn.functional as F
+        from transformers import AutoModel, AutoTokenizer
+        log_timing(
+            "PyTorch/Transformers 모듈 가져오기: "
+            f"{time.perf_counter() - stage_started:.3f}s"
+        )
+
+        self._torch = torch
+        self._functional = F
+        self.device = torch.device(
+            "cuda" if torch.cuda.is_available() else "cpu"
+        )
+        self.max_seq_length = 512
+
+        stage_started = time.perf_counter()
+        self.tokenizer = AutoTokenizer.from_pretrained(self.model_name)
+        log_timing(
+            f"임베딩 토크나이저 준비: {time.perf_counter() - stage_started:.3f}s"
+        )
+
+        stage_started = time.perf_counter()
+        self.model = AutoModel.from_pretrained(self.model_name)
+        self.model.to(self.device)
+        self.model.eval()
+        log_timing(
+            f"임베딩 모델 준비: {time.perf_counter() - stage_started:.3f}s"
+        )
 
     def search(self, query, top_k=None):
         k = top_k or self.top_k
 
-        query_embedding = self.model.encode(
+        encoded = self.tokenizer(
             [f"query: {query}"],
-            normalize_embeddings=True,
-            convert_to_numpy=True
-        ).astype("float32")
+            padding=True,
+            truncation=True,
+            max_length=self.max_seq_length,
+            return_tensors="pt",
+        )
+        encoded = {
+            name: tensor.to(self.device)
+            for name, tensor in encoded.items()
+        }
+
+        with self._torch.inference_mode():
+            token_embeddings = self.model(**encoded).last_hidden_state
+            attention_mask = encoded["attention_mask"].unsqueeze(-1).to(
+                token_embeddings.dtype
+            )
+            pooled = (
+                (token_embeddings * attention_mask).sum(dim=1)
+                / attention_mask.sum(dim=1).clamp(min=1e-9)
+            )
+            query_embedding = self._functional.normalize(
+                pooled, p=2, dim=1
+            ).cpu().numpy().astype("float32")
 
         scores, indices = self.index.search(
             query_embedding,

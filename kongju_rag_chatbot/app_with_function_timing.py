@@ -61,50 +61,50 @@ def load_retriever():
     )
 
 
-def ollama_stream(messages):
-    """
-    Ollama /api/chat의 streaming NDJSON 응답을
-    Streamlit에서 한 토큰씩 표시합니다.
-    """
+def has_repeated_sentence(text):
+    counts = {}
+    for sentence in re.split(r"(?<=[.!?。！？])\s*", text):
+        key = re.sub(r"\s+", "", sentence).strip()
+        if len(key) >= 8:
+            counts[key] = counts.get(key, 0) + 1
+            if counts[key] >= 2:
+                return True
+    return False
 
+
+def ollama_stream(messages):
     payload = {
         "model": OLLAMA_MODEL,
         "messages": messages,
         "stream": True,
         "options": {
-            "temperature": 0.1
+            "temperature": 0.1,
+            "repeat_penalty": 1.2,
+            "num_predict": 256,
         }
     }
-
-    with requests.post(
-        OLLAMA_URL,
-        json=payload,
-        stream=True,
-        timeout=300
-    ) as response:
-
+    generated = ""
+    with requests.post(OLLAMA_URL, json=payload, stream=True, timeout=300) as response:
         response.raise_for_status()
-
         for line in response.iter_lines():
             if not line:
                 continue
-
-            data = json.loads(
-                line.decode("utf-8")
-            )
-
-            message = data.get("message", {})
-            content = message.get("content", "")
-
+            data = json.loads(line.decode("utf-8"))
+            content = data.get("message", {}).get("content", "")
             if content:
+                candidate = generated + content
+                if has_repeated_sentence(candidate):
+                    break
+                generated = candidate
                 yield content
-
             if data.get("done"):
                 break
 
-
 SYSTEM_PROMPT = """
 너는 공주대학교 학생소식 전문 AI 챗봇이다.
+
+제공된 게시글에 다른 대학명이 포함되어 있어도, 게시글에 명시된 내용이면 답변할 수 있다.
+답변은 최대 3문장으로 작성하고 같은 문장을 반복하지 않는다.
 
 반드시 아래 규칙을 지켜라.
 
@@ -211,6 +211,95 @@ def numbered_context(results):
     return "\n\n".join(sections)
 
 
+def find_keyword_results(question, retriever, limit=3):
+    """Find indexed chunks containing the user's meaningful exact keywords."""
+    stop_words = {
+        "알려줘", "알려주세요", "알려주", "무엇", "뭐야", "관련", "내용",
+        "정보", "질문", "찾아줘", "안내", "에", "가", "은", "는",
+        "와", "과", "을", "를", "좀", "해줘", "해주세요",
+    }
+    terms = []
+    for term in re.findall(r"[가-힣A-Za-z0-9]+", question):
+        term = term.strip()
+        if len(term) > 1 and term not in stop_words and term not in terms:
+            terms.append(term)
+    if not terms:
+        return []
+
+    found = []
+    counts = {}
+    for chunk in retriever.chunks:
+        metadata = chunk.get("metadata", {})
+        title = metadata.get("title", "") or ""
+        searchable = " ".join((
+            title,
+            metadata.get("author", "") or "",
+            chunk.get("text", "") or "",
+        )).casefold()
+        matched = []
+        for term in terms:
+            if term.casefold() in searchable:
+                matched.append(term)
+        if not matched:
+            continue
+
+        post_id = metadata.get("post_id") or metadata.get("url") or title
+        if counts.get(post_id, 0) >= 1:
+            continue
+        counts[post_id] = counts.get(post_id, 0) + 1
+        found.append({
+            "score": 0.0,
+            "chunk_id": chunk.get("chunk_id"),
+            "text": chunk.get("text", ""),
+            "metadata": metadata,
+            "match_type": "keyword",
+            "matched_terms": matched,
+            "keyword_rank": (len(matched), sum(term.casefold() in title.casefold() for term in terms)),
+        })
+
+    found.sort(key=lambda item: item["keyword_rank"], reverse=True)
+    return found[:limit]
+
+
+def merge_search_results(keyword_results, vector_results, limit=3):
+    """Prefer exact keyword hits, then fill remaining slots by vector score."""
+    merged = []
+    seen_chunks = set()
+    post_counts = {}
+    for result in keyword_results + vector_results:
+        metadata = result.get("metadata", {})
+        post_key = metadata.get("post_id") or metadata.get("url") or metadata.get("title")
+        chunk_key = result.get("chunk_id") or (post_key, result.get("text", "")[:100])
+        if chunk_key in seen_chunks or post_counts.get(post_key, 0) >= 1:
+            continue
+        seen_chunks.add(chunk_key)
+        post_counts[post_key] = post_counts.get(post_key, 0) + 1
+        merged.append(result)
+        if len(merged) >= limit:
+            break
+    return merged
+
+
+def result_match_label(result):
+    if result.get("match_type") == "keyword":
+        return "키워드 일치: " + ", ".join(result.get("matched_terms", []))
+    return f"유사도: {float(result.get('score', 0.0)):.4f}"
+
+def is_short_keyword_lookup(question, keyword_results):
+    """Use deterministic title lookup for short, non-question keyword queries."""
+    if not keyword_results:
+        return False
+    detail_intents = (
+        "언제", "어디", "누구", "무엇", "어떤", "어떻게", "몇",
+        "기간", "대상", "신청방법", "신청 기간", "일시", "장소", "문의",
+        "자격", "조건", "알려줘",
+    )
+    if any(intent in question for intent in detail_intents):
+        return False
+    return len(re.findall(r"[가-힣A-Za-z0-9]+", question)) <= 3
+
+
+
 # ============================================================
 # 세션 상태
 # ============================================================
@@ -231,6 +320,15 @@ with st.sidebar:
         min_value=1,
         max_value=10,
         value=3
+    )
+
+    min_similarity = st.slider(
+        "최소 문서 유사도",
+        min_value=0.50,
+        max_value=0.95,
+        value=0.85,
+        step=0.01,
+        help="기준보다 낮은 검색 결과는 답변 문맥과 참고 문서에서 제외합니다."
     )
 
     st.write(f"LLM: `{OLLAMA_MODEL}`")
@@ -274,6 +372,30 @@ with st.sidebar:
 
 
 # ============================================================
+# Retriever 선로딩
+# ============================================================
+
+# 첫 질문에서 모델을 처음 불러오며 기다리지 않도록 앱 진입 시 미리 준비합니다.
+# @st.cache_resource가 같은 Streamlit 프로세스에서 이후 실행마다 객체를 재사용합니다.
+if not st.session_state.get("retriever_warmed", False):
+    try:
+        with st.status(
+            "검색 모델을 준비하는 중입니다. 첫 실행은 시간이 걸릴 수 있습니다.",
+            expanded=True,
+        ) as status:
+            load_retriever()
+            status.update(
+                label="검색 모델 준비 완료",
+                state="complete",
+                expanded=False,
+            )
+        st.session_state.retriever_warmed = True
+    except Exception:
+        # 실제 오류는 사용자가 질문할 때 기존 오류 안내로 표시합니다.
+        pass
+
+
+# ============================================================
 # 이전 대화 출력
 # ============================================================
 
@@ -295,7 +417,7 @@ for message in st.session_state.messages:
 
                         st.markdown(
                             f"- **{title}** "
-                            f"(유사도: {source['score']:.4f})"
+                            f"({result_match_label(source)})"
                         )
 
                         url = source["metadata"].get("url")
@@ -357,16 +479,22 @@ if question:
     with st.chat_message("assistant"):
 
         with st.spinner("🔎 관련 문서를 검색하는 중..."):
+            keyword_results = find_keyword_results(question, retriever, top_k)
             candidates = retriever.search(
                 make_search_query(question),
                 top_k=max(top_k * 4, 12)
             )
-            results = diversify_results(candidates)[:top_k]
+            candidates = [
+                result for result in candidates
+                if float(result.get("score", 0.0)) >= min_similarity
+            ]
+            vector_results = diversify_results(candidates)[:top_k]
+            results = merge_search_results(keyword_results, vector_results, top_k)
 
         if not results:
             answer = (
-                "관련 문서를 찾지 못했습니다. "
-                "질문을 조금 더 구체적으로 입력해 주세요."
+                "최소 유사도 기준을 넘는 문서를 찾지 못했습니다. "
+                "제공된 공주대학교 학생소식 문서에서 확인할 수 없습니다."
             )
 
             st.markdown(answer)
@@ -377,6 +505,37 @@ if question:
                 "sources": []
             })
 
+            st.stop()
+
+        if is_short_keyword_lookup(question, keyword_results):
+            answer_lines = ["검색어와 일치하는 게시글을 찾았습니다:"]
+            for index, result in enumerate(keyword_results, start=1):
+                metadata = result.get("metadata", {})
+                title = metadata.get("title") or metadata.get("file_name") or "게시글"
+                answer_lines.append(f"- **{title}** [문서 {index}]")
+            full_answer = "\n\n".join(answer_lines)
+            st.markdown(full_answer)
+
+            with st.expander("📚 키워드 일치 게시글"):
+                for result in keyword_results:
+                    metadata = result.get("metadata", {})
+                    title = metadata.get("title") or metadata.get("file_name") or "게시글"
+                    st.markdown(f"### {title}")
+                    st.caption(
+                        f"키워드 일치: {', '.join(result.get('matched_terms', []))} | "
+                        f"등록일: {metadata.get('date', '')} | "
+                        f"post_id: {metadata.get('post_id', '')}"
+                    )
+                    st.write(result.get("text", "")[:1500])
+                    url = metadata.get("url")
+                    if url:
+                        st.markdown(f"[원문 게시글 열기]({url})")
+
+            st.session_state.messages.append({
+                "role": "assistant",
+                "content": full_answer,
+                "sources": keyword_results,
+            })
             st.stop()
 
         context = numbered_context(results)
@@ -428,21 +587,41 @@ if question:
             for number in re.findall(r"\[문서\s*(\d+)\]", full_answer)
             if 1 <= int(number) <= len(results)
         }
-        cited_results = [
+        no_answer_markers = (
+            "해당 내용을 확인할 수 없습니다",
+            "내용을 확인할 수 없습니다",
+            "문서에서 확인할 수 없습니다",
+            "문서에 명시된 내용이 없",
+            "답변을 찾을 수 없습니다",
+        )
+        answer_has_no_evidence = any(
+            marker in full_answer for marker in no_answer_markers
+        )
+        cited_results = [] if answer_has_no_evidence else [
             result for index, result in enumerate(results, start=1)
             if index in cited_numbers
         ]
-        if not cited_results and not llm_failed:
+        if answer_has_no_evidence and not llm_failed:
             full_answer = "검색된 문서에서 해당 내용을 확인할 수 없습니다."
             answer_placeholder.markdown(full_answer)
+        elif not cited_results and not llm_failed:
+            full_answer = "검색된 문서에서 해당 내용을 확인할 수 없습니다."
+            answer_placeholder.markdown(full_answer)
+
+        display_results = list(cited_results)
+        known_chunk_ids = {result.get("chunk_id") for result in display_results}
+        for result in results:
+            if result.get("match_type") == "keyword" and result.get("chunk_id") not in known_chunk_ids:
+                display_results.append(result)
+                known_chunk_ids.add(result.get("chunk_id"))
 
         # ====================================================
         # 참고 문서
         # ====================================================
 
-        if cited_results:
-            with st.expander("📚 답변에 인용된 참고 문서"):
-                for result in cited_results:
+        if display_results:
+            with st.expander("📚 인용/키워드 일치 참고 문서"):
+                for result in display_results:
 
                     metadata = result["metadata"]
 
@@ -455,7 +634,7 @@ if question:
                     st.markdown(f"### {title}")
 
                     st.caption(
-                        f"유사도: {result['score']:.4f} | "
+                        f"{result_match_label(result)} | "
                         f"post_id: {metadata.get('post_id', '')}"
                     )
 
@@ -469,7 +648,7 @@ if question:
         st.session_state.messages.append({
             "role": "assistant",
             "content": full_answer,
-            "sources": cited_results
+            "sources": display_results
         })
 
 

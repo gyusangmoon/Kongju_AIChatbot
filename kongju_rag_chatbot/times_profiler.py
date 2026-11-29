@@ -18,15 +18,12 @@ _LOG_FILE: Path | None = None
 _LOCAL = threading.local()
 _LOCK = threading.Lock()
 _ENABLED = False
+_TRACE_FILES: set[str] = set()
 
 
 def _is_project_function(filename: str) -> bool:
-    """Only trace the Streamlit app and its RAG module."""
-    try:
-        name = Path(filename).name.lower()
-    except (OSError, TypeError):
-        return False
-    return name in {"app.py", "app_with_function_timing.py", "rag_core.py"}
+    """Check a precomputed set; this runs for every Python profile event."""
+    return filename in _TRACE_FILES
 
 
 def _write(line: str) -> None:
@@ -38,6 +35,19 @@ def _write(line: str) -> None:
             log.write(line + "\n")
 
 
+def log_timing(message: str) -> None:
+    """Write a stage timing to the active per-run log file."""
+    line = (
+        f"[TIMING] {datetime.now().astimezone().isoformat(timespec='milliseconds')} "
+        f"{message}"
+    )
+    print(line, flush=True)
+    try:
+        _write(line)
+    except OSError as error:
+        print(f"시간 로그 저장 실패: {error}", file=sys.stderr, flush=True)
+
+
 def _profile(frame, event, arg):
     if event not in ("call", "return"):
         return
@@ -47,6 +57,10 @@ def _profile(frame, event, arg):
         return
 
     function = frame.f_code.co_name
+    # Comprehensions can run once per indexed chunk; tracing each one floods
+    # the terminal and can make a single search appear stuck.
+    if function in {"<listcomp>", "<dictcomp>", "<setcomp>", "<genexpr>"}:
+        return
     key = id(frame)
     active = getattr(_LOCAL, "active", None)
     if active is None:
@@ -80,15 +94,33 @@ def _profile(frame, event, arg):
 
 def start() -> None:
     """Trace app.py/rag_core.py functions to a times folder beside the app."""
-    global _ENABLED, _LOG_DIR, _LOG_FILE
+    global _ENABLED, _LOG_DIR, _LOG_FILE, _TRACE_FILES
     # Use the caller's app location, not the terminal's current directory.
     caller_file = sys._getframe(1).f_code.co_filename
     try:
-        app_dir = Path(caller_file).resolve().parent
+        app_file = Path(caller_file).resolve()
+        app_dir = app_file.parent
     except (OSError, RuntimeError):
+        app_file = Path(caller_file)
         app_dir = Path.cwd()
+
+    # Resolve the small set of files to trace once. Avoid creating Path objects
+    # while profiling every call in large third-party imports such as PyTorch.
+    _TRACE_FILES = {
+        caller_file,
+        str(app_file),
+        str(app_dir / "app.py"),
+        str(app_dir / "app_with_function_timing.py"),
+        str(app_dir / "rag_core.py"),
+    }
     _LOG_DIR = app_dir / "times"
-    _LOG_FILE = _LOG_DIR / "function_times.txt"
+
+    # Streamlit은 질문을 입력할 때도 앱 코드를 다시 실행하므로,
+    # 로그 파일명은 프로세스에서 처음 start()가 호출될 때만 정합니다.
+    if _LOG_FILE is None:
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        _LOG_FILE = _LOG_DIR / f"function_times_{timestamp}.txt"
+        
     _ENABLED = True
     _write(f"\n=== PROFILER START {datetime.now().astimezone().isoformat(timespec='seconds')} ===")
     # Streamlit reruns the script and may use a different ScriptRunner thread.
