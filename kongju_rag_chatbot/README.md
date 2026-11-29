@@ -82,8 +82,6 @@ python kongju_rag_chatbot/rag_pipeline.py --skip-crawl --skip-parse
 
 ```bash
 streamlit run kongju_rag_chatbot/app.py
-# 함수별 실행 시간 측정이 필요할 때
-streamlit run kongju_rag_chatbot/app_with_function_timing.py
 ```
 
 ## 7. 질문 유형 (기획서 시나리오)

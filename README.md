@@ -35,7 +35,6 @@
 | `kongju_rag_chatbot/chat_logic.py` | 의도 분류, 프롬프트, Ollama 호출, 인용 처리 |
 | `kongju_rag_chatbot/rag_core.py` | 하이브리드 검색, 최근 글 조회, 게시 시기 통계 |
 | `kongju_rag_chatbot/rag_pipeline.py` | 크롤링 → 파싱 → 청킹 → 임베딩 → FAISS 색인 파이프라인 |
-| `kongju_rag_chatbot/app_with_function_timing.py`, `times_profiler.py` | 함수별 실행 시간 측정 |
 | `crawl_gpt.py`, `llamaparse_parser.py` | 초기 크롤링·파싱 스크립트 |
 | `kongju_rag/` | 수집 데이터와 FAISS 색인 (용량 문제로 저장소에 포함하지 않음) |
 

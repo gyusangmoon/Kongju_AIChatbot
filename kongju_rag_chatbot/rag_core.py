@@ -20,7 +20,11 @@ from pathlib import Path
 import faiss
 import numpy as np
 
-from times_profiler import log_timing
+try:
+    from times_profiler import log_timing
+except ImportError:  # 시간 측정 모듈은 저장소에 포함하지 않으므로 없으면 기록하지 않는다.
+    def log_timing(message):
+        pass
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent

@@ -7,3 +7,5 @@ kongju_rag_chatbot/times/function_times_*.txt
 # 깃허브에 올리지 않는 로컬 문서·평가
 CHANGES.md
 evaluation/
+kongju_rag_chatbot/app_with_function_timing.py
+kongju_rag_chatbot/times_profiler.py
