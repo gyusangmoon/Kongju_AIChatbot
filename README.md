@@ -35,7 +35,6 @@
 | `kongju_rag_chatbot/chat_logic.py` | 의도 분류, 프롬프트, Ollama 호출, 인용 처리 |
 | `kongju_rag_chatbot/rag_core.py` | 하이브리드 검색, 최근 글 조회, 게시 시기 통계 |
 | `kongju_rag_chatbot/rag_pipeline.py` | 크롤링 → 파싱 → 청킹 → 임베딩 → FAISS 색인 파이프라인 |
-| `crawl_gpt.py`, `llamaparse_parser.py` | 초기 크롤링·파싱 스크립트 |
 | `kongju_rag/` | 수집 데이터와 FAISS 색인 (용량 문제로 저장소에 포함하지 않음) |
 
 ## 실행 방법
@@ -84,16 +83,6 @@ python kongju_rag_chatbot/rag_pipeline.py --skip-crawl --skip-parse
 streamlit run kongju_rag_chatbot/app.py
 ```
 
-## 성능
-
-실제 게시글의 신청 기간 항목으로 만든 질문 60개로 개선 전 시스템과 비교했습니다(qwen2.5:1.5b).
-
-| 지표 | 개선 전 | 개선 후 |
-|---|---|---|
-| 검색 Hit@1 (정답 글이 1위) | 80.0% | 90.0% |
-| 검색 Hit@1, 해마다 반복되는 공지 | 70.0% | 85.0% |
-| 답변 정확도 | 41.7% | 88.3% |
-| 답변 거부율 | 11.7% | 0.0% |
 
 ## 한계
 
