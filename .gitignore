@@ -1,2 +1,9 @@
 .env
 kongju_rag/
+__pycache__/
+*.pyc
+kongju_rag_chatbot/times/function_times_*.txt
+
+# 깃허브에 올리지 않는 로컬 문서·평가
+CHANGES.md
+evaluation/

@@ -21,6 +21,14 @@ _ENABLED = False
 _TRACE_FILES: set[str] = set()
 
 
+# 청크/게시글마다(수만 번) 호출되는 작은 함수는 로그를 폭증시키므로 기록하지 않는다.
+_SKIP_FUNCTIONS = {
+    "<listcomp>", "<dictcomp>", "<setcomp>", "<genexpr>", "<lambda>",
+    "clean_chunk_text", "parse_date", "strip_josa", "term_variants",
+    "title_match", "has_repeated_sentence",
+}
+
+
 def _is_project_function(filename: str) -> bool:
     """Check a precomputed set; this runs for every Python profile event."""
     return filename in _TRACE_FILES
@@ -59,7 +67,7 @@ def _profile(frame, event, arg):
     function = frame.f_code.co_name
     # Comprehensions can run once per indexed chunk; tracing each one floods
     # the terminal and can make a single search appear stuck.
-    if function in {"<listcomp>", "<dictcomp>", "<setcomp>", "<genexpr>"}:
+    if function in _SKIP_FUNCTIONS:
         return
     key = id(frame)
     active = getattr(_LOCAL, "active", None)
@@ -112,6 +120,7 @@ def start() -> None:
         str(app_dir / "app.py"),
         str(app_dir / "app_with_function_timing.py"),
         str(app_dir / "rag_core.py"),
+        str(app_dir / "chat_logic.py"),
     }
     _LOG_DIR = app_dir / "times"
 

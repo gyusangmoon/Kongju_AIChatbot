@@ -43,7 +43,8 @@ EMBEDDING_MODEL = "intfloat/multilingual-e5-base"
 CHUNK_SIZE = 500    
 CHUNK_OVERLAP = 80
 
-ROOT_DIR = Path("kongju_rag")
+# 실행 위치와 무관하게 프로젝트 루트(d:\산학과제)의 kongju_rag 폴더를 사용한다.
+ROOT_DIR = Path(__file__).resolve().parent.parent / "kongju_rag"
 POST_DIR = ROOT_DIR / "posts"
 ATTACH_DIR = ROOT_DIR / "attachments"
 PARSED_DIR = ROOT_DIR / "parsed"
@@ -216,7 +217,13 @@ js:() => {
 """
 
 
-async def crawl_all_post_links(crawler, log=print):
+async def crawl_all_post_links(crawler, log=print, known_ids=None):
+    """목록 페이지를 순회하며 게시글 링크를 모은다.
+
+    known_ids 가 주어지면(증분 수집) 한 페이지의 글이 모두 이미 수집된 글일 때 멈춘다.
+    게시판은 최신순이므로 그 뒤 페이지는 전부 이미 가진 글이다.
+    """
+    known_ids = known_ids or set()
     session_id = "kongju_list_session"
 
     first_config = CrawlerRunConfig(
@@ -251,8 +258,12 @@ async def crawl_all_post_links(crawler, log=print):
 
     collect(result, 1)
     page = 1
+    first_page_posts = extract_post_links(result)
+    first_page_all_known = bool(known_ids) and bool(first_page_posts) and all(
+        post["post_id"] in known_ids for post in first_page_posts
+    )
 
-    while True:
+    while not first_page_all_known:
         if MAX_PAGES is not None and page >= MAX_PAGES:
             break
 
@@ -293,6 +304,10 @@ async def crawl_all_post_links(crawler, log=print):
         stop_reason = None
         if new_count == 0:
             stop_reason = "no_new_posts"
+        elif known_ids and after_posts and all(
+            post["post_id"] in known_ids for post in after_posts
+        ):
+            stop_reason = "reached_already_collected_posts"
 
         write_pagination_log({
             "from_page": page - 1,
@@ -511,13 +526,32 @@ def extract_zip_files():
             print(f"[ZIP FAIL] {zip_path}: {error}")
 
 
-async def run_crawling(log=print):
+def load_existing_posts():
+    posts_file = ROOT_DIR / "posts.json"
+    if not posts_file.exists():
+        return []
+    return json.loads(posts_file.read_text(encoding="utf-8"))
+
+
+async def run_crawling(log=print, incremental=False):
     browser_config = BrowserConfig(headless=True, verbose=False)
+
+    existing = load_existing_posts() if incremental else []
+    existing_by_id = {
+        str(post["post_id"]): post for post in existing if post.get("success")
+    }
+    if incremental:
+        log(f"[증분 수집] 기존 게시글 {len(existing_by_id)}건은 다시 크롤링하지 않습니다.")
 
     async with AsyncWebCrawler(config=browser_config) as crawler:
         post_links, total_count, page_count = await crawl_all_post_links(
-            crawler, log
+            crawler, log, known_ids=set(existing_by_id)
         )
+
+        post_links = [
+            post for post in post_links
+            if str(post["post_id"]) not in existing_by_id
+        ]
 
         if MAX_POSTS is not None:
             post_links = post_links[:MAX_POSTS]
@@ -557,6 +591,13 @@ async def run_crawling(log=print):
                 await browser.close()
 
         extract_zip_files()
+
+    if incremental:
+        log(f"[증분 수집] 신규 게시글 {len(posts)}건")
+        new_ids = {str(post["post_id"]) for post in posts}
+        posts = posts + [
+            post for post in existing if str(post.get("post_id")) not in new_ids
+        ]
 
     posts_file = ROOT_DIR / "posts.json"
     posts_file.write_text(
@@ -649,29 +690,47 @@ def parse_documents(log=print):
 # STEP 3. Document 통합
 # ============================================================
 
+_POST_HEADER_RE = re.compile(
+    r"^.*(?:수정일|등록일)\s*\n\s*\d{4}\.\d{2}\.\d{2}[^\n]*\n?",
+    re.S,
+)
+
+
+def strip_post_header(text):
+    """게시판 머리말(;) 글번호/제목/작성자/조회수/등록일/수정일)을 제거한다.
+
+    제목·작성자·날짜는 metadata에 따로 저장되고, 머리말이 본문 임베딩에 섞이면
+    모든 게시글의 첫 청크가 서로 비슷해져 검색 품질이 떨어진다.
+    """
+    head, tail = text[:700], text[700:]
+    stripped = _POST_HEADER_RE.sub("", head, count=1)
+    return (stripped + tail).strip() if stripped != head else text
+
+
 def build_documents(posts):
     documents = []
+    post_meta = {}
 
     for post in posts:
         if not post.get("success"):
             continue
 
-        text = normalize_text(post.get("markdown", ""))
+        metadata = {
+            "source_type": "post",
+            "post_id": post["post_id"],
+            "title": post.get("title", ""),
+            "author": post.get("author", ""),
+            "date": post.get("date", ""),
+            "url": post["url"]
+        }
+        post_meta[str(post["post_id"])] = metadata
+
+        text = strip_post_header(normalize_text(post.get("markdown", "")))
 
         if len(text) < 20:
             continue
 
-        documents.append({
-            "text": text,
-            "metadata": {
-                "source_type": "post",
-                "post_id": post["post_id"],
-                "title": post.get("title", ""),
-                "author": post.get("author", ""),
-                "date": post.get("date", ""),
-                "url": post["url"]
-            }
-        })
+        documents.append({"text": text, "metadata": metadata})
 
     for path in PARSED_DIR.rglob("*.md"):
         if path.name == "manifest.md":
@@ -684,12 +743,18 @@ def build_documents(posts):
 
         relative = path.relative_to(PARSED_DIR)
         post_id = relative.parts[0] if relative.parts else ""
+        parent = post_meta.get(post_id, {})
 
+        # 첨부파일에도 부모 게시글의 제목/날짜/URL을 붙여야 출처 표시와 최신성 판단이 가능하다.
         documents.append({
             "text": text,
             "metadata": {
                 "source_type": "attachment",
                 "post_id": post_id,
+                "title": parent.get("title", ""),
+                "author": parent.get("author", ""),
+                "date": parent.get("date", ""),
+                "url": parent.get("url", ""),
                 "file_name": path.stem,
                 "file_path": str(path)
             }
@@ -718,12 +783,21 @@ def split_documents(documents):
 
     for document in documents:
         pieces = splitter.split_text(document["text"])
+        metadata = document["metadata"]
+
+        # 본문 중간 청크도 어떤 공지인지 알 수 있도록 제목을 앞에 붙여 임베딩한다.
+        heading = metadata.get("title", "")
+        if metadata.get("source_type") == "attachment":
+            heading = f"{heading} (첨부: {metadata.get('file_name', '')})".strip()
 
         for index, piece in enumerate(pieces):
             piece = piece.strip()
 
             if not piece:
                 continue
+
+            if heading:
+                piece = f"[{heading}]\n{piece}"
 
             chunks.append({
                 "chunk_id": (
@@ -773,9 +847,10 @@ def build_faiss(chunks, log=print):
     index = faiss.IndexFlatIP(dimension)
     index.add(embeddings)
 
-    faiss.write_index(
-        index,
-        str(INDEX_DIR / "kongju.index")
+    # faiss.write_index는 Windows에서 한글 경로(d:\산학과제 …)를 열지 못하므로
+    # 직렬화한 바이트를 파이썬으로 저장한다.
+    (INDEX_DIR / "kongju.index").write_bytes(
+        faiss.serialize_index(index).tobytes()
     )
 
     (INDEX_DIR / "metadata.json").write_text(
@@ -803,14 +878,42 @@ def build_faiss(chunks, log=print):
 # 전체 파이프라인
 # ============================================================
 
+def parse_args():
+    import argparse
+
+    parser = argparse.ArgumentParser(description="공주대학교 학생소식 RAG 파이프라인")
+    parser.add_argument(
+        "--incremental", action="store_true",
+        help="posts.json에 없는 새 게시글만 크롤링한다(최신 글 업데이트용).",
+    )
+    parser.add_argument(
+        "--skip-crawl", action="store_true",
+        help="크롤링 없이 기존 posts.json으로 문서/청크/FAISS만 다시 만든다.",
+    )
+    parser.add_argument(
+        "--skip-parse", action="store_true",
+        help="LlamaParse 단계를 건너뛴다(기존 parsed/*.md 사용).",
+    )
+    return parser.parse_args()
+
+
 async def main():
+    args = parse_args()
+
     print("=" * 80)
     print("공주대학교 학생소식 RAG 파이프라인")
     print("=" * 80)
 
-    posts, total_count, page_count = await run_crawling()
+    if args.skip_crawl:
+        posts = load_existing_posts()
+        total_count, page_count = None, 0
+        print(f"[STEP 1] 크롤링 생략: 기존 게시글 {len(posts)}건 사용")
+    else:
+        posts, total_count, page_count = await run_crawling(
+            incremental=args.incremental
+        )
 
-    if RUN_LLAMAPARSE:
+    if RUN_LLAMAPARSE and not args.skip_parse:
         print("\n[STEP 2] LlamaParse")
         parse_documents()
 
